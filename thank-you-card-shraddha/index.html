@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a0d18" />
+<meta name="description" content="A personal, interactive Thank You card made for Shraddha." />
+<title>For Shraddha · A Thank You Card</title>
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>💌</text></svg>" />
+</head>
+<body>
+
+<!-- ============ ambient background ============ -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop__glow backdrop__glow--a"></div>
+  <div class="backdrop__glow backdrop__glow--b"></div>
+  <div class="backdrop__glow backdrop__glow--c"></div>
+  <canvas id="petal-canvas" class="petals"></canvas>
+  <div class="grain"></div>
+</div>
+
+<!-- ============ top HUD ============ -->
+<header class="hud" id="hud">
+  <div class="hud__brand">
+    <span class="hud__mark">❦</span>
+    <span class="hud__name">For&nbsp;Shraddha</span>
+  </div>
+
+  <div class="hud__progress" role="group" aria-label="Progress through the card">
+    <div class="steps" id="steps"></div>
+    <div class="hud__meta">
+      <span class="hud__label" id="hud-label">Welcome</span>
+      <span class="hud__count"><span id="hud-current">1</span><span class="hud__slash">/</span><span id="hud-total">10</span></span>
+    </div>
+  </div>
+
+  <div class="hud__tools">
+    <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" title="Ambient sound">
+      <span class="icon-btn__on">🔊</span><span class="icon-btn__off">🔇</span>
+    </button>
+    <button class="icon-btn" id="replay-btn" type="button" aria-label="Restart the card from the beginning" title="Start again">↺</button>
+  </div>
+
+  <div class="hud__track" aria-hidden="true"><span class="hud__fill" id="hud-fill"></span></div>
+</header>
+
+<!-- ============ the deck ============ -->
+<main class="deck" id="deck">
+
+  <!-- ---------- 01 · WELCOME ---------- -->
+  <section class="page page--welcome is-active" id="page-welcome" data-label="Welcome" data-title="A little something for you">
+    <div class="welcome">
+      <p class="welcome__eyebrow reveal" data-delay="0">a thank&nbsp;you card · made by hand</p>
+
+      <div class="envelope reveal" data-delay="120" id="envelope" role="button" tabindex="0" aria-label="Open the card">
+        <div class="envelope__shadow"></div>
+        <div class="envelope__body">
+          <div class="envelope__card">
+            <span class="envelope__to">to</span>
+            <span class="envelope__name">Shraddha</span>
+            <span class="envelope__hint">tap to open</span>
+          </div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__pocket"></div>
+          <div class="envelope__seal" id="seal">
+            <span>❤</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="welcome__title reveal" data-delay="240">
+        <span class="line">Some people make</span>
+        <span class="line">the world feel lighter.</span>
+      </h1>
+      <p class="welcome__sub reveal" data-delay="360">
+        This one is for you, Shraddha. It takes about a minute — stay till the end.
+      </p>
+
+      <div class="welcome__cta reveal" data-delay="480">
+        <button class="btn btn--primary" data-next type="button">
+          <span>Open the card</span><i class="btn__arrow">→</i>
+        </button>
+        <button class="btn btn--ghost" id="open-envelope-alt" type="button">Tap the envelope</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 02 · HELLO ---------- -->
+  <section class="page page--hello" id="page-hello" data-label="Hello" data-title="Hello, Shraddha">
+    <div class="stack">
+      <p class="kicker reveal">chapter one</p>
+      <h2 class="title reveal" data-delay="80">Hello, Shraddha.</h2>
+      <p class="lede reveal" data-delay="180">
+        We met online not very long ago — a few conversations, a few days, and somehow
+        a real connection. We haven't met in person, and I don't want to pretend otherwise.
+      </p>
+      <p class="lede reveal" data-delay="280">
+        But something genuine happened anyway. You listened properly. You were honest.
+        You made a confused person feel a lot less alone, and I don't take that lightly.
+      </p>
+
+      <div class="pull reveal" data-delay="380">
+        <span class="pull__quote">“</span>
+        <p>You didn't just answer my question — you helped me see the question properly.</p>
+      </div>
+
+      <div class="stat-row reveal" data-delay="480">
+        <div class="stat"><span class="stat__num" data-count="6">0</span><span class="stat__label">days of knowing you</span></div>
+        <div class="stat"><span class="stat__num" data-count="100">0</span><span class="stat__label">% sincerity</span></div>
+        <div class="stat"><span class="stat__num" data-count="0">0</span><span class="stat__label">meetings needed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 03 · THANK YOU ---------- -->
+  <section class="page page--thanks" id="page-thanks" data-label="Thank You" data-title="Why I'm saying thank you">
+    <div class="stack">
+      <p class="kicker reveal">chapter two</p>
+      <h2 class="title reveal" data-delay="80">The Thank&nbsp;You</h2>
+      <p class="lede reveal" data-delay="180">
+        There was a moment recently when I was genuinely confused. Too many thoughts, not
+        enough clarity, and a decision that felt heavier than it should.
+      </p>
+      <p class="lede reveal" data-delay="260">
+        You didn't tell me what to do. You helped me see it clearly — you listened, you
+        asked the right questions, and you stood by me while I figured it out.
+      </p>
+
+      <div class="reveal" data-delay="340">
+        <blockquote class="thanks-note">
+          <span class="thanks-note__label">the part I keep thinking about</span>
+          <p>
+            I didn't need someone with all the answers. I needed someone patient enough to
+            help me find my own. That is a rare kind of kindness, Shraddha — and you gave
+            it freely, to someone you've only just met online.
+          </p>
+        </blockquote>
+      </div>
+
+      <ul class="reason-list">
+        <li class="reason reveal" data-delay="420"><span class="reason__ico">◈</span><div><strong>You listened first.</strong> Before advising, you made sure you actually understood.</div></li>
+        <li class="reason reveal" data-delay="480"><span class="reason__ico">◈</span><div><strong>You were honest with me.</strong> Gentle, but never dishonest to keep me comfortable.</div></li>
+        <li class="reason reveal" data-delay="540"><span class="reason__ico">◈</span><div><strong>You stayed with it.</strong> You didn't just answer and disappear — you followed through.</div></li>
+        <li class="reason reveal" data-delay="600"><span class="reason__ico">◈</span><div><strong>You made it lighter.</strong> What felt heavy became something I could actually carry.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- 04 · KINDNESS ---------- -->
+  <section class="page page--kind" id="page-kind" data-label="Kindness" data-title="The kindness you don't advertise">
+    <div class="stack">
+      <p class="kicker reveal">chapter three</p>
+      <h2 class="title reveal" data-delay="80">The kindness you<br />don't advertise</h2>
+      <p class="lede reveal" data-delay="180">
+        Notice something about how you help: you never make it about yourself, and you
+        never make me feel like a burden for asking. Tap any card — each one is something
+        I genuinely noticed.
+      </p>
+
+      <div class="card-grid" id="kind-grid">
+        <button class="tcard reveal" data-delay="260" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">🌿</span>
+            <span class="tcard__title">Calm</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Calm</span>
+            <span class="tcard__text">You never let things get dramatic. You bring the temperature down just by being steady.</span>
+          </span>
+        </button>
+
+        <button class="tcard reveal" data-delay="320" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">💛</span>
+            <span class="tcard__title">Warmth</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Warmth</span>
+            <span class="tcard__text">There's no rush in how you reply. Every message reads like it was written with care.</span>
+          </span>
+        </button>
+
+        <button class="tcard reveal" data-delay="380" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">🧭</span>
+            <span class="tcard__title">Clarity</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Clarity</span>
+            <span class="tcard__text">You turn a mess of thoughts into one clear sentence. That is a rare skill.</span>
+          </span>
+        </button>
+
+        <button class="tcard reveal" data-delay="440" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">🤝</span>
+            <span class="tcard__title">Reliability</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Reliability</span>
+            <span class="tcard__text">You said you'd help, and you were there. That is the whole thing, really.</span>
+          </span>
+        </button>
+
+        <button class="tcard reveal" data-delay="500" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">✨</span>
+            <span class="tcard__title">Positivity</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Positivity</span>
+            <span class="tcard__text">Your energy is genuinely contagious. Things feel possible after talking to you.</span>
+          </span>
+        </button>
+
+        <button class="tcard reveal" data-delay="560" type="button">
+          <span class="tcard__front">
+            <span class="tcard__emoji">🌸</span>
+            <span class="tcard__title">Gentleness</span>
+            <span class="tcard__sub">tap to open</span>
+          </span>
+          <span class="tcard__back">
+            <span class="tcard__title">Gentleness</span>
+            <span class="tcard__text">You can be completely honest with someone and still keep their dignity intact.</span>
+          </span>
+        </button>
+      </div>
+      <p class="hint reveal" data-delay="620">Tap a card to flip it back</p>
+    </div>
+  </section>
+
+  <!-- ---------- 05 · COMPLIMENTS ---------- -->
+  <section class="page page--compliments" id="page-compliments" data-label="Compliments" data-title="A few things I want you to know">
+    <div class="stack">
+      <p class="kicker reveal">chapter four</p>
+      <h2 class="title reveal" data-delay="80">A few things I want<br />you to know</h2>
+      <p class="lede reveal" data-delay="180">
+        Not a list of empty lines — just things I genuinely think, written the way I'd
+        say them out loud. Go on, flip them.
+      </p>
+
+      <div class="compliment-deck" id="compliment-deck">
+        <button class="ccard is-front" type="button" data-ccard>
+          <span class="ccard__index">01</span>
+          <span class="ccard__text">You have a way of making people feel <em>seen</em> — even when you've only just met them.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+        <button class="ccard" type="button" data-ccard>
+          <span class="ccard__index">02</span>
+          <span class="ccard__text">Your <em>kindness</em> is not loud, but it reaches people anyway — that's the version that actually lasts.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+        <button class="ccard" type="button" data-ccard>
+          <span class="ccard__index">03</span>
+          <span class="ccard__text">There's a <em>lightness</em> about you. You make heavy things feel small enough to carry.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+        <button class="ccard" type="button" data-ccard>
+          <span class="ccard__index">04</span>
+          <span class="ccard__text">Your <em>honesty</em> is refreshing. You say what you mean without making it feel like a lesson.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+        <button class="ccard" type="button" data-ccard>
+          <span class="ccard__index">05</span>
+          <span class="ccard__text">You look <em>genuinely lovely</em> — the kind of pretty that is mostly about how you carry yourself.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+        <button class="ccard" type="button" data-ccard>
+          <span class="ccard__index">06</span>
+          <span class="ccard__text">Your <em>confidence</em> is quiet and unforced, and that's the version that actually impresses me.</span>
+          <span class="ccard__foot">flip →</span>
+        </button>
+      </div>
+
+      <div class="deck-controls reveal" data-delay="320">
+        <button class="dot-btn" id="cc-prev" type="button" aria-label="Previous compliment">‹</button>
+        <span class="deck-controls__count"><span id="cc-current">1</span> / <span id="cc-total">6</span></span>
+        <button class="dot-btn" id="cc-next" type="button" aria-label="Next compliment">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 06 · GALLERY ---------- -->
+  <section class="page page--gallery" id="page-gallery" data-label="Photos" data-title="A few frames of you">
+    <div class="stack">
+      <p class="kicker reveal">chapter five</p>
+      <h2 class="title reveal" data-delay="80">A few frames of you</h2>
+      <p class="lede reveal" data-delay="180">
+        Photographs of Shraddha — the ones that made me pause for a second. Tap any one
+        to see it full size.
+      </p>
+
+      <div class="gallery" id="gallery">
+        <figure class="shot reveal" data-delay="260" data-photo="1">
+          <div class="shot__frame">
+            <img src="assets/photos/photo-1.jpg" alt="Portrait of Shraddha in traditional dress with gold jewellery, smiling softly" loading="lazy" decoding="async" />
+            <span class="shot__zoom">⤢</span>
+          </div>
+          <figcaption>Caught mid-laugh, exactly the way I remember her.</figcaption>
+        </figure>
+
+        <figure class="shot reveal" data-delay="320" data-photo="2">
+          <div class="shot__frame shot__frame--tall">
+            <img src="assets/photos/photo-2.jpg" alt="Shraddha resting her chin on her arm, looking straight at the camera" loading="lazy" decoding="async" />
+            <span class="shot__zoom">⤢</span>
+          </div>
+          <figcaption>Quiet confidence — no filter needed.</figcaption>
+        </figure>
+
+        <figure class="shot reveal" data-delay="380" data-photo="3">
+          <div class="shot__frame">
+            <img src="assets/photos/photo-3.jpg" alt="Shraddha in front of a red floral backdrop" loading="lazy" decoding="async" />
+            <span class="shot__zoom">⤢</span>
+          </div>
+          <figcaption>Red backdrop, warm heart.</figcaption>
+        </figure>
+
+        <figure class="shot reveal" data-delay="440" data-photo="4">
+          <div class="shot__frame">
+            <img src="assets/photos/photo-4.jpg" alt="Shraddha smiling with a flower tucked behind her ear" loading="lazy" decoding="async" />
+            <span class="shot__zoom">⤢</span>
+          </div>
+          <figcaption>A flower tucked behind the ear.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 07 · NOTES ---------- -->
+  <section class="page page--notes" id="page-notes" data-label="Notes" data-title="Short things, said quickly">
+    <div class="stack">
+      <p class="kicker reveal">chapter six</p>
+      <h2 class="title reveal" data-delay="80">Short things,<br />said quickly</h2>
+      <p class="lede reveal" data-delay="180">
+        A handful of small notes — the kind of thing I'd say in one breath. Open them
+        whenever you like.
+      </p>
+
+      <div class="notes" id="notes">
+        <button class="note reveal" data-delay="260" type="button" data-note="Thank you for being patient with me when I couldn't explain things well.">
+          <span class="note__pin"></span><span class="note__paper">Thank you for your patience.</span>
+        </button>
+        <button class="note reveal" data-delay="310" type="button" data-note="You make people feel like their questions are good questions.">
+          <span class="note__pin"></span><span class="note__paper">Good questions deserve good answers.</span>
+        </button>
+        <button class="note reveal" data-delay="360" type="button" data-note="Talking to you feels easy. I don't know exactly why, but it does.">
+          <span class="note__pin"></span><span class="note__paper">Conversations that feel easy.</span>
+        </button>
+        <button class="note reveal" data-delay="410" type="button" data-note="You have this way of making me feel like things are going to be alright.">
+          <span class="note__pin"></span><span class="note__paper">Things feel possible again.</span>
+        </button>
+        <button class="note reveal" data-delay="460" type="button" data-note="If I could give one person a superpower, it would be your patience.">
+          <span class="note__pin"></span><span class="note__paper">If I could grant one superpower…</span>
+        </button>
+        <button class="note reveal" data-delay="510" type="button" data-note="You're the reason I stopped feeling stuck.">
+          <span class="note__pin"></span><span class="note__paper">The reason I stopped feeling stuck.</span>
+        </button>
+      </div>
+      <p class="hint reveal" data-delay="560">Tap a note to read the full thing</p>
+    </div>
+  </section>
+
+  <!-- ---------- 08 · FRIENDSHIP ---------- -->
+  <section class="page page--friend" id="page-friend" data-label="Friendship" data-title="A friendship that started online">
+    <div class="stack">
+      <p class="kicker reveal">chapter seven</p>
+      <h2 class="title reveal" data-delay="80">A friendship that<br />started online</h2>
+      <p class="lede reveal" data-delay="180">
+        We've known each other for days, not years. We haven't shared a room, a meal, or
+        a hug — we've only had words. And somehow that was enough for something real to
+        begin.
+      </p>
+
+      <ol class="timeline" id="timeline">
+        <li class="timeline__item reveal" data-delay="260">
+          <span class="timeline__dot"></span>
+          <div class="timeline__body">
+            <span class="timeline__when">the beginning</span>
+            <p>Somewhere online, two people started talking. Neither of us expected it to matter much.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal" data-delay="330">
+          <span class="timeline__dot"></span>
+          <div class="timeline__body">
+            <span class="timeline__when">the confusion</span>
+            <p>I hit a moment where I couldn't think clearly. I reached out. You didn't look away.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal" data-delay="400">
+          <span class="timeline__dot"></span>
+          <div class="timeline__body">
+            <span class="timeline__when">the help</span>
+            <p>You listened, you explained, you asked the questions I was avoiding — until the answer became obvious.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal" data-delay="470">
+          <span class="timeline__dot"></span>
+          <div class="timeline__body">
+            <span class="timeline__when">now</span>
+            <p>Someone I met days ago became someone I'd genuinely call a friend. That's not a small thing.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="reveal" data-delay="540">
+        <p class="signature-line">
+          Thank you for not making me feel like a stranger,
+          <span class="signature-line__name">— Shraddha</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 09 · FINAL MESSAGE ---------- -->
+  <section class="page page--final" id="page-final" data-label="One Last Thing" data-title="One last thing">
+    <div class="stack stack--center">
+      <p class="kicker reveal">chapter eight</p>
+      <h2 class="title title--big reveal" data-delay="80">One last thing</h2>
+
+      <div class="reveal" data-delay="180">
+        <p class="final-text">
+          Shraddha, if you forget everything else in this card, keep this: you made a
+          difficult week smaller just by being there in it. You didn't promise me an
+          easy answer — you gave me the space to find my own.
+        </p>
+        <p class="final-text">
+          We met online, and that's where we are. I don't need it to be more than that to
+          mean something. It already does.
+        </p>
+        <p class="final-text final-text--big">
+          Thank you. Truly. 🤍
+        </p>
+      </div>
+
+      <div class="seal-line reveal" data-delay="300">
+        <span class="seal-line__rule"></span>
+        <span class="seal-line__heart">❤</span>
+        <span class="seal-line__rule"></span>
+      </div>
+
+      <p class="final-sign reveal" data-delay="360">
+        with sincere gratitude,<br />
+        <span class="final-sign__name">your online friend</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- 10 · FINALE ---------- -->
+  <section class="page page--finale" id="page-finale" data-label="The End" data-title="The end (for now)">
+    <div class="stack stack--center">
+      <div class="finale__crest reveal">
+        <span class="finale__crest-ico">❦</span>
+      </div>
+      <h2 class="title title--big reveal" data-delay="100">The end of the card</h2>
+      <p class="lede lede--center reveal" data-delay="200">
+        But not the end of the friendship. Thank you for reading all of this, Shraddha —
+        and thank you for being the kind of person worth being this sincere with.
+      </p>
+
+      <div class="finale__actions reveal" data-delay="300">
+        <button class="btn btn--primary" id="replay" type="button"><span>Read it again</span><i class="btn__arrow">↺</i></button>
+        <button class="btn btn--ghost" data-next type="button"><span>Back to the top</span></button>
+      </div>
+
+      <p class="finale__foot reveal" data-delay="380">
+        made with care · for one very specific person
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+  <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close viewer">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+  <figure class="lightbox__figure">
+    <img id="lightbox-img" src="" alt="" />
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<!-- ============ bottom controls ============ -->
+<nav class="controls" aria-label="Card navigation">
+  <button class="nav-btn nav-btn--back" id="btn-back" type="button">
+    <i class="nav-btn__arrow">←</i><span>Back</span>
+  </button>
+  <button class="nav-btn nav-btn--next" id="btn-next" type="button">
+    <span>Next</span><i class="nav-btn__arrow">→</i>
+  </button>
+</nav>
+
+<!-- ============ keyboard / swipe hint ============ -->
+<div class="hint-bar" id="hint-bar" aria-hidden="true">
+  use <kbd>←</kbd> <kbd>→</kbd> or swipe
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
